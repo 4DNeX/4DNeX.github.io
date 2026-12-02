@@ -58,7 +58,7 @@
             <span class="gradient-headline">4DNeX: Feed-Forward 4D Generative Modeling Made Easy</span>
             <!-- <span class="pub-subtitle">4DNeX: Feed-Forward 4D Generative Modeling Made Easy</span> -->
           </h1>
-          <div class="is-size-5 publication-authors">
+          <div class="is-size-5 publication-authors" style="max-width: 48rem;">
             <!-- Paper authors -->
             <span class="author-block">
               <a href="https://frozenburning.github.io/" target="_blank">Zhaoxi Chen<sup>&nbsp;1*</sup></a></span>
@@ -67,11 +67,11 @@
             <span class="author-block">
               <a href="https://zhuolong3.github.io/" target="_blank">Long Zhuo<sup>&nbsp;2*</sup></a></span>
             <span class="author-block">
-              <a href="https://jiawei-ren.github.io/" target="_blank">Jiawei Ren<sup>&nbsp;1</sup></a></span><br>
+              <a href="https://jiawei-ren.github.io/" target="_blank">Jiawei Ren<sup>&nbsp;1</sup></a></span>
             <span class="author-block">
               <a href="https://zeng-tao.github.io/" target="_blank">Zeng Tao<sup>&nbsp;2</sup></a></span>
             <span class="author-block">
-              <a href="https://scholar.google.com/citations?hl=zh-CN&user=rI0fhugAAAAJ" target="_blank">He Zhu<sup>&nbsp;2</sup></a></span>
+              <a href="https://scholar.google.com/citations?hl=zh-CN&user=rI0fhugAAAAJ" target="_blank">He Zhu<sup>&nbsp;2</sup></a></span><br>
             <span class="author-block">
               <a href="https://www.linkedin.com/in/qifeng-liang/" target="_blank">Qifeng Liang<sup>&nbsp;3</sup></a></span>
             <span class="author-block">
@@ -455,12 +455,17 @@
   <section class="section has-background-black has-text-white" id="section_bibtex">
     <div class="container is-max-desktop">
       <h2 class="title has-text-centered">BibTeX</h2>
+      <div class="bibtex-wrapper">
+      <button class="bibtex-copy-btn" type="button" onclick="copyBibtex(this)" aria-label="Copy BibTeX">
+        <i class="far fa-copy"></i><span>Copy</span>
+      </button>
       <pre><code class="is-small bibtex-block">@article{chen20254dnex,
     title={4DNeX: Feed-Forward 4D Generative Modeling Made Easy},
     author={Chen, Zhaoxi and Liu, Tianqi and Zhuo, Long and Ren, Jiawei and Tao, Zeng and Zhu, He and Liang, Qifeng and Zhao, Hanfei and Hong, Fangzhou and Pan, Liang and Liu, Ziwei},
     journal={arXiv preprint arXiv:2508.13154},
     year={2025}
   }</code></pre>
+      </div>
     </div>
   </section>
 
@@ -472,7 +477,63 @@
       white-space: pre;      /* 保留原有缩进格式 */
       font-family: monospace;
     }
+
+    /* 左上角 Copy 按钮 */
+    .bibtex-wrapper {
+      position: relative;
+    }
+    .bibtex-wrapper pre {
+      padding-top: 3.25rem;  /* 给按钮留出位置，避免遮挡文字 */
+    }
+    .bibtex-copy-btn {
+      position: absolute;
+      top: 0.75rem;
+      left: 0.75rem;
+      z-index: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4em;
+      padding: 0.3em 0.75em;
+      font-size: 0.8rem;
+      color: #fff;
+      background: #2C2C2E;
+      border: 1px solid #3A3A3C;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .bibtex-copy-btn:hover {
+      background: #3A3A3C;
+    }
   </style>
+
+  <script>
+    function copyBibtex(btn) {
+      var text = btn.parentElement.querySelector('.bibtex-block').textContent;
+      var label = btn.querySelector('span');
+      var done = function () {
+        label.textContent = 'Copied!';
+        clearTimeout(btn._copyTimer);
+        btn._copyTimer = setTimeout(function () { label.textContent = 'Copy'; }, 2000);
+      };
+      var fallback = function () {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+        done();
+      };
+      if (navigator.clipboard && window.isSecureContext) {
+        navigator.clipboard.writeText(text).then(done, fallback);
+      } else {
+        fallback();
+      }
+    }
+  </script>
 
 
   <!-- > Footer -->
